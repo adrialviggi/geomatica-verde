@@ -1,0 +1,4 @@
+Subí acá las fotos propias del relevamiento (sin espacios ni tildes en el nombre),
+por ejemplo punto1.jpg, y en js/datos.js reemplazá la foto del punto por:
+
+  foto: { url: 'fotos/punto1.jpg', autor: 'Equipo 1, 3.er año' }
