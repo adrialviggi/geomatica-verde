@@ -103,18 +103,21 @@ window.PROYECTO = {
   ],
 
   clases: [
-    { numero: 'Clase 1', enProyecto: 'Clase 2 del proyecto', titulo: '¿Quién ve el riesgo?',
-      pregunta: '¿Quién sabe que este foco existe?',
-      puntos: ['Qué es la sociedad del riesgo', 'Noticias reales del arroyo', 'Lectura crítica de mapas digitales'], foto: F.micro2 },
-    { numero: 'Clase 2', enProyecto: 'Clase 4 del proyecto · salida de campo', titulo: 'Registrar para visibilizar',
+    { numero: 'Clase 2', enProyecto: 'CTS · 120 min', color: '#e8492f', titulo: '¿Quién ve el riesgo?',
+      pregunta: '¿Qué observan en la imagen?',
+      puntos: ['Observación de un foco del barrio', 'Concepto de sociedad del riesgo escrito en grupo', 'Tarjetas con casos y ticket de salida'], foto: F.micro2 },
+    { numero: 'Clase 3', enProyecto: 'CTS · 120 min', color: '#1f6fd1', titulo: '¿Qué muestra un mapa y qué deja afuera?',
+      pregunta: '¿Quién hizo este mapa y a quién deja afuera?',
+      puntos: ['Lectura crítica de geoportales', 'Ciberactivismo: alcances y límites', 'Mapa de prueba en My Maps'], foto: F.plaza },
+    { numero: 'Clase 5', enProyecto: 'Compartida · 120 min · salida', color: '#1e9653', titulo: 'Registrar para visibilizar',
       pregunta: '¿Qué evidencia muestra el problema?',
-      puntos: ['Coordenadas con el celular', 'Ficha de cada foco', 'Entrevistas a vecinos'], foto: F.rio },
-    { numero: 'Clase 3', enProyecto: 'Clase 7 del proyecto', titulo: 'Un mapa que se entienda en un minuto',
+      puntos: ['Coordenadas con el celular', 'Ficha de cada foco', 'Entrevistas con consentimiento del vecino'], foto: F.rio },
+    { numero: 'Clase 8', enProyecto: 'CTS · 120 min', color: '#7a3fb0', titulo: 'Un mapa que se entienda en un minuto',
       pregunta: '¿Cómo lo entiende un vecino?',
       puntos: ['Capas por tipo de foco', 'Fotos, crónicas y audios', 'Prueba con otro equipo'], mapa: true },
-    { numero: 'Clase 4', enProyecto: 'Clase 8 del proyecto', titulo: 'Del mapa al barrio',
+    { numero: 'Clase 9', enProyecto: 'Integrada · 120 min', color: '#d97706', titulo: 'Del mapa al barrio',
       pregunta: '¿Cómo llega a quien no usa redes?',
-      puntos: ['Publicación del mapa', 'Código QR', 'Informe para la Municipalidad'], foto: F.muni }
+      puntos: ['Publicación del mapa', 'Afiches con código QR', 'Ensayo de la exposición'], foto: F.muni }
   ],
 
   capas: [

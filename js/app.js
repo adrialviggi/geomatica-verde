@@ -35,10 +35,11 @@ $('aviso').textContent = D.aviso.replace(/^Simulación didáctica\.\s*/, '');
 $('contexto').innerHTML = (D.contexto || []).map(c => '<li>' + esc(c.dato) + '<span class="fuente">' + enlace(c.f) + '</span></li>').join('');
 $('probTitulo').textContent = D.problema.titulo; $('probTexto').textContent = D.problema.texto; $('probPregunta').textContent = D.problema.pregunta;
 $('probGrid').innerHTML = D.problema.tarjetas.map(t => '<article class="card">' + foto(t.foto) + '<div class="body"><h3>' + esc(t.titulo) + '</h3><p>' + esc(t.texto) + '</p></div></article>').join('');
-$('claseGrid').innerHTML = D.clases.map((c, i) => '<article class="card">' +
+$('claseGrid').innerHTML = D.clases.map((c, i) => '<article class="card clase" style="--cc:' + esc(c.color || '#0b3d47') + '">' +
   (c.mapa ? '<div class="minimapa" id="mini' + i + '"></div>' : foto(c.foto, c.numero)) +
   '<div class="body"><p class="tag">' + esc(c.numero) + ' · ' + esc(c.enProyecto) + '</p><h3>' + esc(c.titulo) + '</h3>' +
-  '<p class="q">' + esc(c.pregunta) + '</p><ul>' + c.puntos.map(x => '<li>' + esc(x) + '</li>').join('') + '</ul></div></article>').join('');
+  '<p class="q">' + esc(c.pregunta) + '</p><ul>' + c.puntos.map(x => '<li>' + esc(x) + '</li>').join('') + '</ul>' +
+  '<div class="momentos"><span class="m1">Inicio 20\'</span><span class="m2">Desarrollo 80\'</span><span class="m3">Cierre 20\'</span></div></div></article>').join('');
 $('avisoMapa').textContent = D.avisoMapa;
 $('galGrid').innerHTML = D.galeria.map(f => foto(f, f.ilustrativa ? '' : 'San Pedro de Jujuy')).join('');
 $('afTitulo').textContent = D.afiche.titulo; $('afTexto').textContent = D.afiche.texto;
