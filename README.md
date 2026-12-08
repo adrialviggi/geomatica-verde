@@ -5,7 +5,7 @@ Página web de un proyecto escolar interdisciplinario (Lengua y Literatura, Geog
 Los estudiantes recorren el **Arroyo de San Pedro**, el canal que atraviesa la ciudad, registran sus focos de contaminación y los publican en un mapa abierto. La página incluye:
 
 - El problema del canal, con fotos.
-- Las cuatro clases de CTS, paso a paso.
+- Las cinco clases de CTS (120 minutos cada una), paso a paso.
 - **El producto final:** un mapa real de San Pedro de Jujuy (mapa y vista satelital) con el recorrido del canal tomado de OpenStreetMap y cuatro capas: alertas por residuos, cuencas críticas, espacios verdes y dónde reclamar. Cada punto muestra foto, crónica, testimonio, audio, coordenadas y un enlace a Google Maps.
 - Una galería de fotos del relevamiento.
 - Un afiche con código QR para imprimir y pegar en la escuela y en los centros vecinales.
