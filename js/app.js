@@ -83,9 +83,16 @@ function capasBase() {
   };
 }
 function dibujarCanal(m, etiqueta) {
+  if (D.canalCentro) L.polyline(D.canalCentro.coords, { color: '#0e7d93', weight: 3, opacity: .7, dashArray: '6 7' })
+    .bindTooltip(D.canalCentro.nombre).addTo(m);
+  (D.canal.brazos || []).forEach(b => {
+    L.polyline(b, { color: '#9fdbe6', weight: 10, opacity: .5, lineCap: 'round' }).addTo(m);
+    L.polyline(b, { color: '#0e7d93', weight: 3, opacity: .9, lineCap: 'round' }).addTo(m);
+  });
   L.polyline(D.canal.coords, { color: '#9fdbe6', weight: 14, opacity: .55, lineCap: 'round' }).addTo(m);
   const linea = L.polyline(D.canal.coords, { color: '#0e7d93', weight: 5, opacity: .95, lineCap: 'round' }).addTo(m);
-  if (etiqueta) linea.bindTooltip(D.canal.nombre, { permanent: true, direction: 'right', className: 'etq-canal', offset: [8, 0] });
+  if (etiqueta) L.tooltip({ permanent: true, direction: 'left', className: 'etq-canal', offset: [-12, 0] })
+    .setLatLng(D.canal.coords[Math.floor(D.canal.coords.length * 0.85)]).setContent(D.canal.nombre).addTo(m);
   return linea;
 }
 function icono(p) {
@@ -102,7 +109,9 @@ function iniciarMapa() {
     marcas[p.id] = L.marker([p.lat, p.lng], { icon: icono(p), title: p.id + '. ' + p.titulo, keyboard: true })
       .on('click', () => elegir(p.id, false)).addTo(mapa);
   });
-  const grupo = L.featureGroup([linea, ...Object.values(marcas)]);
+  // Encuadre: el arroyo, la escuela y los focos de la salida (los hechos del centro quedan al alejar el mapa)
+  const cerca = D.puntos.filter(p => p.tipo !== 'documentado' || p.capa === 'esc').map(p => marcas[p.id]);
+  const grupo = L.featureGroup([linea, ...cerca]);
   mapa.fitBounds(grupo.getBounds(), { padding: [30, 30] });
   mapa.on('focus', () => mapa.scrollWheelZoom.enable());
   mapa.on('blur', () => mapa.scrollWheelZoom.disable());

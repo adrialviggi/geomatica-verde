@@ -60,33 +60,35 @@ const FUENTES = {
   diferenciada:{ medio: 'Las 24 Horas de Jujuy', titulo: 'El municipio de San Pedro de Jujuy avanza hacia una Ciudad Verde', url: 'https://las24horasdejujuy.com.ar/el-municipio-de-san-pedro-de-jujuy-avanza-hacia-una-ciudad-verde/' },
   censo:       { medio: 'INDEC, Censo 2022 (vía Telencuestas)', titulo: 'Población de San Pedro en 2022', url: 'https://telencuestas.com/censos-de-poblacion/argentina/2022/jujuy/san-pedro' },
   girsu:       { medio: 'Gobierno de la Nación', titulo: 'Inauguración de la Estación de Clasificación y Transferencia de Residuos de San Pedro', url: 'https://www.argentina.gob.ar/node/150111' },
-  osm:         { medio: 'OpenStreetMap', titulo: 'Arroyo de San Pedro (tramo canalizado), datos geográficos', url: 'https://www.openstreetmap.org/way/123538984' }
+  osm:         { medio: 'OpenStreetMap', titulo: 'Arroyo de San Pedro (tramo canalizado del centro), datos geográficos', url: 'https://www.openstreetmap.org/way/123538984' },
+  osm25:       { medio: 'OpenStreetMap', titulo: 'Arroyo de la Av. 25 de Mayo y Colegio Secundario N.° 60, datos geográficos', url: 'https://www.openstreetmap.org/way/342381901' },
+  tribuno60:   { medio: 'El Tribuno de Jujuy', titulo: 'El Colegio Secundario 60, en el sector de la Nueva Ciudad de San Pedro de Jujuy', url: 'https://eltribunodejujuy.com/informacion-general/2024-8-29-12-29-0-el-colegio-secundario-60-elige-a-su-representante-estudiantil' }
 };
 
 window.PROYECTO = {
   titulo: 'Geomática Verde',
-  bajada: 'Cartografía digital del Arroyo de San Pedro',
-  subtitulo: 'Estudiantes de 3.er año recorren el canal que atraviesa la ciudad, registran sus focos de contaminación y los publican en un mapa abierto para que todo el barrio los vea.',
+  bajada: 'Cartografía digital del arroyo que pasa junto a nuestra escuela',
+  subtitulo: 'Estudiantes de 3.er año recorren el arroyo de la Av. 25 de Mayo, que pasa a metros del colegio, registran sus focos de contaminación y los publican en un mapa abierto para que todo el barrio los vea.',
   escuela: 'Colegio Secundario N.° 60 · San Pedro de Jujuy',
   fotoPortada: F.plaza,
 
   aviso: 'Simulación didáctica. Los focos y las fichas de relevamiento son simulados, pero se construyeron a partir de problemas documentados por la Municipalidad, Recursos Hídricos y medios de Jujuy. Los hechos marcados como “documentados” son reales y tienen su fuente.',
 
   cifras: [
-    { n: '3,8 km', t: 'de arroyo canalizado en la ciudad', f: 'osm' },
+    { n: '2,3 km', t: 'de arroyo desde Av. 25 de Mayo y Siria hasta la Nueva Ciudad', f: 'osm25' },
+    { n: '50 m', t: 'entre la escuela y el arroyo: la salida se hace a pie', f: 'osm25' },
     { n: '88.241', t: 'habitantes en el departamento (Censo 2022)', f: 'censo' },
-    { n: '5', t: 'barrios atravesados por el canal', f: 'osm' },
-    { n: '4', t: 'obras y operativos documentados', f: 'hidricos' }
+    { n: '4', t: 'obras y operativos documentados en el arroyo', f: 'hidricos' }
   ],
 
   problema: {
-    titulo: 'Un canal que todos ven y nadie mira',
-    texto: 'El Arroyo de San Pedro corre canalizado casi cuatro kilómetros dentro de la ciudad y atraviesa los barrios Virgen del Valle, Guillermo Peterson, Primavera, Las Maderas y Albornoz. En sus operativos, la Municipalidad encontró en los canales heladeras, gomas, bolsas y plásticos, y advierte que la basura provoca anegamientos cuando llueve.',
+    titulo: 'Un arroyo que pasamos todos los días',
+    texto: 'Uno de los brazos del arroyo nace en Av. 25 de Mayo y Av. Siria, corre junto a la 25 de Mayo y la calle Alfonsín y sigue hacia la Nueva Ciudad, pasando al costado de nuestra escuela. En su recorrido bordea los barrios Roberto Sancho, 14 de Abril, 23 de Agosto, Divino Niño Jesús, Esteban Leach y Fellner. Es el mismo tipo de cauce donde la Municipalidad encontró heladeras, gomas, bolsas y plásticos, y advierte que la basura provoca anegamientos cuando llueve.',
     pregunta: '¿Qué pasaría si cada foco estuviera en un mapa que todo el barrio pudiera ver?',
     tarjetas: [
       { titulo: 'Residuos en el cauce', texto: 'Escombros, residuos voluminosos y plásticos que frenan el agua y la devuelven al barrio con cada lluvia.', foto: F.arroyo },
       { titulo: 'Agua que se estanca', texto: 'Sin corriente, el agua acumula olor y criaderos de mosquitos. San Pedro fue el epicentro de los brotes de dengue en Jujuy.', foto: F.espuma },
-      { titulo: 'Espacios que cuidar', texto: 'Plazas, muros nuevos y tramos limpios muestran que el canal se puede recuperar.', foto: F.plaza }
+      { titulo: 'Espacios que cuidar', texto: 'El Parque Lineal, las plazoletas y los tramos limpios junto a la escuela muestran que el arroyo se puede recuperar.', foto: F.plaza }
     ]
   },
 
@@ -121,6 +123,7 @@ window.PROYECTO = {
   ],
 
   capas: [
+    { clave: 'esc',   nombre: 'Nuestra escuela',        color: '#0b3d47' },
     { clave: 'res',   nombre: 'Alertas por residuos',   color: '#e8492f' },
     { clave: 'agua',  nombre: 'Cuencas críticas',       color: '#1f6fd1' },
     { clave: 'doc',   nombre: 'Obras y operativos reales', color: '#7a3fb0' },
@@ -133,92 +136,110 @@ window.PROYECTO = {
      Si queda vacío, el formulario "Aportar un dato" no se muestra. */
   aportesURL: 'https://script.google.com/macros/s/AKfycbx-j1NVGwzHlyTZBnuMXK5WxvF1h87OeXgsTJbSnYzUy57N1Z-Jn23Rl-oFuiyPY1BI/exec',
 
+  /* ARROYO QUE SE ESTUDIA (sale de OpenStreetMap)
+     Nace en Av. 25 de Mayo y Av. Siria, corre junto a la 25 de Mayo y la calle Alfonsín,
+     pasa al costado del colegio y sigue hacia la Nueva Ciudad. */
   canal: {
-    nombre: 'Arroyo de San Pedro (canalizado)',
+    nombre: 'Arroyo de la Av. 25 de Mayo',
+    coords: [[-24.23999,-64.87553],[-24.23999,-64.87506],[-24.23999,-64.87448],[-24.23999,-64.87417],[-24.23998,-64.87399],[-24.23998,-64.87389],[-24.23994,-64.87247],[-24.23994,-64.87235],[-24.23991,-64.87082],[-24.23991,-64.87072],[-24.23988,-64.8698],[-24.23988,-64.86963],[-24.23986,-64.86845],[-24.23985,-64.86828],[-24.23984,-64.86737],[-24.23985,-64.86688],[-24.23983,-64.86666],[-24.23982,-64.86653],[-24.23982,-64.86641],[-24.23983,-64.86633],[-24.23993,-64.86586],[-24.24033,-64.86341],[-24.2404,-64.86313],[-24.24046,-64.863],[-24.2406,-64.86269],[-24.24076,-64.8624],[-24.241,-64.86217],[-24.24275,-64.86066],[-24.24385,-64.8592],[-24.24401,-64.85898],[-24.24619,-64.85597],[-24.24631,-64.85581],[-24.24641,-64.85567],[-24.24648,-64.85558],[-24.24674,-64.85522],[-24.24687,-64.85523]],
+    brazos: [[[-24.24136,-64.87828],[-24.2409,-64.87767],[-24.24073,-64.87735],[-24.24062,-64.87703],[-24.24048,-64.8768],[-24.24031,-64.8766],[-24.24035,-64.87625],[-24.24025,-64.87601],[-24.23996,-64.87579],[-24.23946,-64.87558],[-24.23911,-64.87537],[-24.23905,-64.87534]],[[-24.23991,-64.87576],[-24.23999,-64.87553]],[[-24.24075,-64.87741],[-24.24064,-64.8773],[-24.24058,-64.87717],[-24.24048,-64.87703],[-24.24034,-64.8767]]]
+  },
+
+  /* Otro brazo del arroyo, en el centro (donde están los hechos documentados) */
+  canalCentro: {
+    nombre: 'Canal del Arroyo San Pedro (centro)',
     coords: [[-24.23671,-64.87674],[-24.2366,-64.87661],[-24.23644,-64.87654],[-24.23497,-64.87626],[-24.2339,-64.87603],[-24.23367,-64.87605],[-24.23296,-64.87617],[-24.23276,-64.87625],[-24.23263,-64.87633],[-24.23197,-64.87648],[-24.23155,-64.87661],[-24.23149,-64.87661],[-24.23143,-64.87659],[-24.23138,-64.87661],[-24.23131,-64.87666],[-24.23127,-64.87671],[-24.23119,-64.87678],[-24.23091,-64.8765],[-24.23049,-64.87616],[-24.22954,-64.87534],[-24.22934,-64.87519],[-24.22906,-64.87505],[-24.22864,-64.87491],[-24.22832,-64.87474],[-24.22829,-64.87466],[-24.2284,-64.87446],[-24.22863,-64.87436],[-24.22888,-64.87422],[-24.22911,-64.87406],[-24.22925,-64.87389],[-24.22928,-64.87378],[-24.22925,-64.87362],[-24.22921,-64.87352],[-24.22904,-64.8731],[-24.22899,-64.87285],[-24.22891,-64.87252],[-24.2288,-64.87233],[-24.22862,-64.87196],[-24.2286,-64.8719],[-24.22864,-64.87167],[-24.22864,-64.87155],[-24.22862,-64.8713],[-24.22862,-64.87127],[-24.2284,-64.87006],[-24.22815,-64.86863],[-24.22799,-64.8674],[-24.22785,-64.8661],[-24.2278,-64.86588],[-24.22775,-64.86579],[-24.22765,-64.86567],[-24.22537,-64.86355],[-24.22513,-64.86337],[-24.22468,-64.86317],[-24.22444,-64.86313],[-24.22418,-64.86312],[-24.22336,-64.86329],[-24.22308,-64.86333],[-24.22151,-64.86342],[-24.22102,-64.86342],[-24.21968,-64.86366],[-24.21952,-64.86365],[-24.21852,-64.86334],[-24.21763,-64.86336],[-24.21742,-64.86329],[-24.21709,-64.86309],[-24.21648,-64.86236],[-24.21617,-64.86197],[-24.21597,-64.86172],[-24.21577,-64.8616],[-24.21515,-64.8614],[-24.2149,-64.86141],[-24.21472,-64.86146],[-24.21401,-64.86173],[-24.21371,-64.86186]]
   },
+
+  /* Escuela: punto de partida de la salida de campo */
+  escuela: { lat: -24.24178, lng: -64.86083 },
+
 
 
   /* PUNTOS
      tipo: 'simulado' (foco construido a partir de fuentes) o 'documentado' (hecho real).
      Las ubicaciones, calles y barrios son reales (OpenStreetMap). */
   puntos: [
-    { id: 1, tipo: 'simulado', capa: 'res', lat: -24.23497, lng: -64.87626, lugar: 'Calle Libertador · B.° Virgen del Valle',
-      titulo: 'Microbasural sobre la margen',
-      cronica: 'Sobre el borde del canal se acumulan bolsas de residuos domiciliarios y restos de poda. Los vecinos sacan la basura fuera del horario de recolección y el lugar se convirtió en punto fijo de descarte.',
-      testimonio: '“Cuando llueve, el agua arrastra todo hasta la esquina.” (vecina, 54 años)',
-      ficha: { fecha: '14/10/2026 · 10:20 h', equipo: 'Equipo 1', gravedad: 'Alta', residuos: 'Domiciliarios, poda, plásticos', agua: 'A menos de 2 m del cauce' },
-      base: 'tribuno2019', foto: F.micro1, audio: '' },
-    { id: 2, tipo: 'simulado', capa: 'agua', lat: -24.23119, lng: -64.87678, lugar: 'B.° Guillermo Peterson',
-      titulo: 'Agua estancada en el codo del canal',
-      cronica: 'En el giro del canal el agua pierde velocidad y se estanca. Hay espuma, olor fuerte y larvas de mosquito visibles en los bordes. Es un riesgo sanitario en una ciudad con antecedentes de brotes de dengue.',
-      testimonio: '“En verano no se puede abrir la ventana por el olor y los mosquitos.” (vecino, 38 años)',
-      ficha: { fecha: '14/10/2026 · 10:45 h', equipo: 'Equipo 1', gravedad: 'Alta', residuos: 'Agua estancada, espuma', agua: 'En el cauce' },
+    { id: 1, tipo: 'documentado', capa: 'esc', lat: -24.24178, lng: -64.86083, lugar: 'Nueva Ciudad · junto al Parque Lineal',
+      titulo: 'Colegio Secundario N.° 60 · punto de partida',
+      cronica: 'La escuela está a unos 50 metros del arroyo. Por eso la salida de campo se hace a pie: los equipos salen del colegio, recorren la margen por la calle Alfonsín y la Av. 25 de Mayo y vuelven dentro del horario de clase.',
+      testimonio: '', base: 'tribuno60', foto: null, audio: '' },
+    { id: 2, tipo: 'simulado', capa: 'res', lat: -24.24275, lng: -64.86066, lugar: 'Parque Lineal · frente a la escuela',
+      titulo: 'Bolsas y envases en la margen del parque',
+      cronica: 'Frente al colegio, sobre la margen del Parque Lineal, se acumulan bolsas, botellas y envoltorios. Es el tramo que más usan los estudiantes para entrar y salir.',
+      testimonio: '“A la salida del colegio muchos tiran el paquete ahí nomás.” (estudiante, 15 años)',
+      ficha: { fecha: '14/10/2026 · 09:20 h', equipo: 'Equipo 1', gravedad: 'Media', residuos: 'Plásticos, envases', agua: 'En la orilla' },
+      base: 'tribuno2019', foto: F.plastico, audio: '' },
+    { id: 3, tipo: 'simulado', capa: 'agua', lat: -24.24046, lng: -64.863, lugar: 'Alfonsín y Av. San Expedito · B.° Fellner',
+      titulo: 'Agua estancada cerca de la sala de primeros auxilios',
+      cronica: 'En la curva del arroyo el agua pierde velocidad y se estanca. Hay espuma, olor y larvas de mosquito, a pocos metros de la sala de primeros auxilios y del Centro Integrador Comunitario.',
+      testimonio: '“En verano no se puede abrir la ventana por los mosquitos.” (vecina, 38 años)',
+      ficha: { fecha: '14/10/2026 · 09:45 h', equipo: 'Equipo 1', gravedad: 'Alta', residuos: 'Agua estancada, espuma', agua: 'En el cauce' },
       base: 'dengue', foto: F.espuma, audio: '' },
-    { id: 3, tipo: 'simulado', capa: 'res', lat: -24.22911, lng: -64.87406, lugar: 'B.° Virgen del Valle',
-      titulo: 'Plásticos atrapados en la vegetación',
-      cronica: 'Botellas, envases y bolsas quedan enganchados en los pastos de la orilla. En este tramo el canal no tiene revestimiento y la vegetación retiene la basura que baja desde aguas arriba.',
-      testimonio: '“Los chicos juntamos botellas, pero a la semana vuelve a estar igual.” (estudiante, 15 años)',
-      ficha: { fecha: '14/10/2026 · 11:10 h', equipo: 'Equipo 2', gravedad: 'Media', residuos: 'Plásticos, envases', agua: 'En la orilla' },
-      base: 'heladeras', foto: F.plastico, audio: '' },
-    { id: 4, tipo: 'simulado', capa: 'res', lat: -24.22815, lng: -64.86863, lugar: 'Calle Gorriti · B.° Primavera',
+    { id: 4, tipo: 'simulado', capa: 'res', lat: -24.23985, lng: -64.86688, lugar: 'Alfonsín y Uruguay · B.° Divino Niño Jesús',
       titulo: 'Escombros arrojados al cauce',
-      cronica: 'Restos de obra y cascotes ocupan parte del cauce, a pocos metros del nuevo muro de contención. Los escombros reducen la sección del canal y empujan el agua hacia la calle en las tormentas.',
+      cronica: 'Restos de obra y cascotes ocupan parte del cauce. Reducen el paso del agua y la empujan hacia la calle en las tormentas.',
       testimonio: '“Tiran de noche, con carros. Nadie controla.” (comerciante, 47 años)',
-      ficha: { fecha: '14/10/2026 · 11:35 h', equipo: 'Equipo 2', gravedad: 'Alta', residuos: 'Escombros, cascotes', agua: 'Dentro del cauce' },
+      ficha: { fecha: '14/10/2026 · 10:10 h', equipo: 'Equipo 2', gravedad: 'Alta', residuos: 'Escombros, cascotes', agua: 'Dentro del cauce' },
       base: 'escombros', foto: F.micro2, audio: '' },
-    { id: 5, tipo: 'simulado', capa: 'agua', lat: -24.22537, lng: -64.86355, lugar: 'Calle Juan B. Alberdi · B.° Las Maderas',
+    { id: 5, tipo: 'simulado', capa: 'agua', lat: -24.23988, lng: -64.8698, lugar: 'Av. 25 de Mayo y Av. Jujuy · B.° 23 de Agosto',
       titulo: 'Residuos voluminosos que frenan el agua',
-      cronica: 'Una cubierta de auto y restos de un electrodoméstico quedaron trabados en el canal y forman un dique con basura más chica. Es el mismo tipo de residuo que la Municipalidad retira en sus operativos después de las lluvias.',
-      testimonio: '“Antes se veía el fondo del canal.” (vecina, 70 años)',
-      ficha: { fecha: '14/10/2026 · 12:00 h', equipo: 'Equipo 3', gravedad: 'Alta', residuos: 'Gomas, electrodomésticos, bolsas', agua: 'Dentro del cauce' },
+      cronica: 'Junto a la Plaza de las Naciones, una cubierta de auto y restos de un electrodoméstico quedaron trabados y forman un dique con basura más chica. Es el mismo tipo de residuo que la Municipalidad retira en sus operativos después de las lluvias.',
+      testimonio: '“Antes se veía el fondo del arroyo.” (vecina, 70 años)',
+      ficha: { fecha: '14/10/2026 · 10:35 h', equipo: 'Equipo 2', gravedad: 'Alta', residuos: 'Gomas, electrodomésticos, bolsas', agua: 'Dentro del cauce' },
       base: 'heladeras', foto: F.aguaBasura, audio: '' },
-    { id: 6, tipo: 'simulado', capa: 'res', lat: -24.22336, lng: -64.86329, lugar: 'Calle Santa Rosa · B.° Las Maderas',
-      titulo: 'Basural junto al canal',
-      cronica: 'Un terreno pegado al cauce se usa como basural. Hay residuos domiciliarios y signos de quema. El sector coincide con uno de los barrios señalados como críticos por el Concejo Deliberante.',
+    { id: 6, tipo: 'simulado', capa: 'res', lat: -24.23991, lng: -64.87077, lugar: 'Av. 25 de Mayo y Canadá · B.° 14 de Abril',
+      titulo: 'Basural junto al arroyo',
+      cronica: 'Un terreno pegado al cauce se usa como basural. Hay residuos domiciliarios y signos de quema. El humo llega a las casas de la cuadra.',
       testimonio: '“El humo entra a las casas y los chicos se enferman.” (vecino, 42 años)',
-      ficha: { fecha: '14/10/2026 · 12:20 h', equipo: 'Equipo 3', gravedad: 'Alta', residuos: 'Domiciliarios, quema', agua: 'A 5 m del cauce' },
+      ficha: { fecha: '14/10/2026 · 11:00 h', equipo: 'Equipo 3', gravedad: 'Alta', residuos: 'Domiciliarios, quema', agua: 'A 5 m del cauce' },
       base: 'concejal', foto: F.micro3, audio: '' },
-    { id: 7, tipo: 'simulado', capa: 'agua', lat: -24.21852, lng: -64.86334, lugar: 'Calle Santa Cruz · B.° Albornoz',
-      titulo: 'Tramo con vegetación y basura arrastrada',
-      cronica: 'Aguas abajo el canal tiene más vegetación, pero arrastra la basura de todo el recorrido. Albornoz es uno de los barrios donde la Municipalidad realizó operativos de erradicación de microbasurales.',
+    { id: 7, tipo: 'simulado', capa: 'res', lat: -24.23994, lng: -64.87241, lugar: 'Av. 25 de Mayo y Haití · B.° 14 de Abril',
+      titulo: 'Microbasural sobre la margen',
+      cronica: 'Sobre el borde del arroyo se acumulan bolsas de residuos domiciliarios y restos de poda. Los vecinos sacan la basura fuera del horario de recolección y el lugar se volvió punto fijo de descarte.',
+      testimonio: '“Cuando llueve, el agua arrastra todo hasta la esquina.” (vecina, 54 años)',
+      ficha: { fecha: '14/10/2026 · 11:20 h', equipo: 'Equipo 3', gravedad: 'Alta', residuos: 'Domiciliarios, poda, plásticos', agua: 'A menos de 2 m del cauce' },
+      base: 'lluvias', foto: F.micro1, audio: '' },
+    { id: 8, tipo: 'simulado', capa: 'agua', lat: -24.23999, lng: -64.87553, lugar: 'Av. 25 de Mayo y Av. Siria · B.° Roberto Sancho',
+      titulo: 'Donde se juntan los brazos del arroyo',
+      cronica: 'En la esquina de 25 de Mayo y Siria se unen varios brazos del arroyo. La basura que baja de los barrios de más arriba queda enganchada en la vegetación y en las alcantarillas.',
       testimonio: '“Si lo cuidamos entre todos, se puede recuperar.” (integrante del centro vecinal)',
-      ficha: { fecha: '14/10/2026 · 12:45 h', equipo: 'Equipo 4', gravedad: 'Media', residuos: 'Plásticos, poda', agua: 'En el cauce' },
+      ficha: { fecha: '14/10/2026 · 11:45 h', equipo: 'Equipo 4', gravedad: 'Media', residuos: 'Plásticos, poda', agua: 'En el cauce' },
       base: 'albornoz', foto: F.arroyo, audio: '' },
 
-    { id: 8, tipo: 'documentado', capa: 'doc', lat: -24.22845, lng: -64.86790, lugar: 'Plazoleta Carlos Gardel · calle Conta',
+    { id: 9, tipo: 'documentado', capa: 'doc', lat: -24.22845, lng: -64.86790, lugar: 'Plazoleta Carlos Gardel · calle Conta (canal del centro)',
       titulo: 'Muro de contención sobre el arroyo',
       cronica: 'La Municipalidad comenzó a construir un muro de contención a orillas del arroyo San Pedro frente a la plazoleta Carlos Gardel, por calle Conta, desde Vélez Sarsfield hasta Rogelio Leach.',
       testimonio: '', base: 'muroGardel', foto: null, audio: '' },
-    { id: 9, tipo: 'documentado', capa: 'doc', lat: -24.22823, lng: -64.87031, lugar: 'Av. Miguel Soria · Bajo San Martín',
+    { id: 10, tipo: 'documentado', capa: 'doc', lat: -24.22823, lng: -64.87031, lugar: 'Av. Miguel Soria · Bajo San Martín (canal del centro)',
       titulo: 'Limpieza integral del canal',
       cronica: 'Equipos de Recursos Hídricos de la provincia realizaron tareas de limpieza integral en el sector del canal del Arroyo San Pedro en el barrio San Martín, con maquinaria pesada y camiones para retirar sedimentos.',
       testimonio: '', base: 'hidricos', foto: null, audio: '' },
-    { id: 10, tipo: 'documentado', capa: 'doc', lat: -24.22236, lng: -64.86063, lugar: 'San Cayetano · Las Maderas · Belgrano (ubicación aproximada)',
+    { id: 11, tipo: 'documentado', capa: 'doc', lat: -24.22236, lng: -64.86063, lugar: 'San Cayetano · Las Maderas · Belgrano (ubicación aproximada)',
       titulo: 'Puente que une tres barrios',
       cronica: 'La Municipalidad construyó un puente que une San Cayetano y Las Maderas con Belgrano, y muros para recuperar sectores del canal y evitar que siga la erosión de las calles junto al arroyo.',
       testimonio: '', base: 'puente', foto: null, audio: '' },
-    { id: 11, tipo: 'documentado', capa: 'doc', lat: -24.23558, lng: -64.88218, lugar: 'B.° Ejército del Norte',
+    { id: 12, tipo: 'documentado', capa: 'doc', lat: -24.23558, lng: -64.88218, lugar: 'B.° Ejército del Norte',
       titulo: 'Operativo de limpieza del arroyo y de microbasurales',
       cronica: 'Tras las lluvias, la Municipalidad removió microbasurales en el barrio Ejército del Norte y limpió el arroyo San Pedro con maquinaria pesada. Ya en 2022 se había advertido que en la zona se arrojaban escombros.',
       testimonio: '', base: 'heladeras', foto: null, audio: '' },
 
-    { id: 12, tipo: 'documentado', capa: 'verde', lat: -24.23163, lng: -64.86787, lugar: 'Plaza Belgrano · Centro',
+    { id: 13, tipo: 'documentado', capa: 'verde', lat: -24.23163, lng: -64.86787, lugar: 'Plaza Belgrano · Centro',
       titulo: 'Plaza Belgrano',
       cronica: 'La plaza principal de la ciudad es un espacio verde de referencia: árboles, sombra y suelo que absorbe la lluvia.',
       testimonio: '', base: null, foto: F.plaza, audio: '' },
-    { id: 13, tipo: 'documentado', capa: 'inst', lat: -24.23109, lng: -64.86857, lugar: 'Municipalidad · Centro',
+    { id: 14, tipo: 'documentado', capa: 'inst', lat: -24.23109, lng: -64.86857, lugar: 'Municipalidad · Centro',
       titulo: 'Municipalidad de San Pedro de Jujuy',
       cronica: 'Lugar para presentar reclamos por la limpieza del canal y la recolección de residuos. El Municipio también difundió la línea 103 para denunciar de forma anónima a quienes arrojan basura, escombros o ramas.',
       testimonio: '', base: 'denuncia', foto: F.muni, audio: '' }
   ],
-  avisoMapa: 'Calles, barrios, recorrido del canal y hechos documentados: reales. Fichas de los focos 1 a 7, testimonios y fotos ilustrativas: simulados para la propuesta didáctica.',
+  avisoMapa: 'Calles, barrios, recorrido del arroyo, ubicación de la escuela y hechos documentados: reales (OpenStreetMap y medios). Fichas de los focos 2 a 8, testimonios y fotos ilustrativas: simulados para la propuesta didáctica. La línea punteada es otro brazo del arroyo, en el centro, donde ocurrieron las obras documentadas.',
 
   galeria: [F.micro1, F.micro2, F.aguaBasura, F.micro3, F.plastico, F.rio, F.iglesia, F.plaza],
 
   afiche: {
-    titulo: '¿Sabés qué pasa en el canal de tu barrio?',
-    texto: 'Escaneá el código y mirá el mapa del Arroyo de San Pedro que hicimos los alumnos de 3.er año del Colegio N.° 60.'
+    titulo: '¿Sabés qué pasa en el arroyo de tu barrio?',
+    texto: 'Escaneá el código y mirá el mapa del arroyo de la Av. 25 de Mayo que hicimos los alumnos de 3.er año del Colegio N.° 60.'
   },
 
   pie: [
