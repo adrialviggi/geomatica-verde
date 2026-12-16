@@ -162,7 +162,7 @@ $('chips').addEventListener('click', e => {
 });
 if (hayLeaflet) {
   iniciarMapa();
-  // Mini mapa satelital en la tarjeta de la clase 3
+  // Mini mapa satelital en la tarjeta de la clase 7
   D.clases.forEach((c, i) => {
     if (!c.mapa) return;
     const mm = L.map('mini' + i, { attributionControl: false, zoomControl: false, dragging: false, scrollWheelZoom: false, doubleClickZoom: false, boxZoom: false, keyboard: false, touchZoom: false });
