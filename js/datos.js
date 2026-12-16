@@ -105,15 +105,15 @@ window.PROYECTO = {
   ],
 
   clases: [
-    { numero: 'Clase 2', enProyecto: 'CTS · 120 min', color: '#e8492f', titulo: '¿Quién ve el riesgo y quién lo muestra?',
+    { numero: 'Clase 2', enProyecto: 'CTS · 120 min', color: '#e8492f', titulo: '¿Quién ve el riesgo?',
       pregunta: '¿Qué observan en la imagen?',
-      puntos: ['Concepto de sociedad del riesgo escrito en grupo', 'Lectura crítica de geoportales: quién los hace y qué dejan afuera', 'Activismo digital y brecha digital'], foto: F.micro2 },
+      puntos: ['Reconocer el problema en fotos del arroyo', 'Concepto de sociedad del riesgo escrito en grupo', 'Casos del barrio: quién produce y quién sufre el riesgo'], foto: F.micro2 },
     { numero: 'Clase 4', enProyecto: 'Compartida · 120 min · salida a pie', color: '#1e9653', titulo: 'Salida al arroyo junto a la escuela',
       pregunta: '¿Este dato expone a alguien?',
       puntos: ['Geografía: coordenadas y lectura del territorio', 'Lengua: entrevistas con consentimiento', 'CTS: lista de control ética y carpeta en la nube'], foto: F.rio },
-    { numero: 'Clase 7', enProyecto: 'CTS · 120 min', color: '#7a3fb0', titulo: '¿Qué publicamos y a quién expone?',
-      pregunta: '¿A quién le sirve este mapa?',
-      puntos: ['Revisión crítica del mapa armado en Geografía', 'Datos personales, consentimiento y verificación', 'Pautas de publicación del geoportal'], mapa: true },
+    { numero: 'Clase 7', enProyecto: 'CTS · 120 min', color: '#7a3fb0', titulo: '¿Qué muestra un mapa y a quién expone?',
+      pregunta: '¿Quién hizo este mapa y a quién deja afuera?',
+      puntos: ['Lectura crítica de geoportales (IDERA y #MapaTrash)', 'Revisión del mapa armado en Geografía', 'Activismo digital, privacidad y pautas de publicación'], mapa: true },
     { numero: 'Clase 8', enProyecto: 'Integrada · 120 min', color: '#d97706', titulo: 'Del mapa al barrio',
       pregunta: '¿Cómo llega a quien no usa redes?',
       puntos: ['Publicación del mapa', 'Afiches con código QR', 'Ensayo de la exposición'], foto: F.muni }
