@@ -113,7 +113,7 @@ window.PROYECTO = {
       puntos: ['Geografía: coordenadas y lectura del territorio', 'Lengua: entrevistas con consentimiento', 'CTS: lista de control ética y carpeta en la nube'], foto: F.rio },
     { numero: 'Clase 7', enProyecto: 'CTS · 120 min', color: '#7a3fb0', titulo: '¿Qué muestra un mapa y a quién expone?',
       pregunta: '¿Quién hizo este mapa y a quién deja afuera?',
-      puntos: ['Lectura crítica de geoportales (IDERA y #MapaTrash)', 'Revisión del mapa armado en Geografía', 'Activismo digital, privacidad y pautas de publicación'], mapa: true },
+      puntos: ['Lectura crítica de geoportales (IDERA y el mapa del curso)', 'Revisión del mapa armado en Geografía', 'Activismo digital, privacidad y pautas de publicación'], mapa: true },
     { numero: 'Clase 8', enProyecto: 'Integrada · 120 min', color: '#d97706', titulo: 'Del mapa al barrio',
       pregunta: '¿Cómo llega a quien no usa redes?',
       puntos: ['Publicación del mapa', 'Afiches con código QR', 'Ensayo de la exposición'], foto: F.muni }
